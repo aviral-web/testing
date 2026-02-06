@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine</title>
+
+<style>
+    body {
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+    }
+
+    .container {
+        text-align: center;
+        background: white;
+        padding: 60px;
+        border-radius: 25px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        position: relative;
+        width: 520px;
+        min-height: 420px;
+        z-index: 2;
+    }
+
+    h1 {
+        color: #e63946;
+        margin-bottom: 35px;
+        font-size: 32px;
+    }
+
+    button {
+        padding: 14px 36px;
+        font-size: 18px;
+        border: none;
+        border-radius: 40px;
+        cursor: pointer;
+    }
+
+    #yesBtn {
+        background: #e63946;
+        color: white;
+    }
+
+    #noBtn {
+        background: #adb5bd;
+        position: absolute;
+        color: black;
+    }
+
+    .gif-box {
+        display: none;
+        margin-top: 25px;
+        max-width: 280px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Confetti */
+    .confetti {
+        position: fixed;
+        width: 12px;
+        height: 12px;
+        top: 50%;
+        animation: burst 1.4s ease-out forwards;
+        z-index: 1;
+    }
+
+    @keyframes burst {
+        to {
+            transform: translateX(var(--x)) translateY(var(--y)) scale(0.4);
+            opacity: 0;
+        }
+    }
+
+    /* Heart rain */
+    .heart {
+        position: fixed;
+        top: -20px;
+        font-size: 22px;
+        animation: fall linear forwards;
+        z-index: 0;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="box">
+    <h1>Will you be my Valentine? ❤️</h1>
+
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 😜</button>
+
+    <div class="gif-box" id="gifBox">
+        <div class="tenor-gif-embed"
+             data-postid="8278332478475358240"
+             data-share-method="host"
+             data-aspect-ratio="1"
+             data-width="100%">
+            <a href="https://tenor.com/view/transparent-love-happy-yay-i-love-you-gif-8278332478475358240">
+                Transparent Love Sticker
+            </a>
+            from
+            <a href="https://tenor.com/search/transparent-stickers">
+                Transparent Stickers
+            </a>
+        </div>
+    </div>
+</div>
+
+<script async src="https://tenor.com/embed.js"></script>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const box = document.getElementById("box");
+    const gifBox = document.getElementById("gifBox");
+
+    // Initial NO position
+    noBtn.style.left = "340px";
+    noBtn.style.top = "240px";
+
+    noBtn.addEventListener("mouseover", () => {
+        const maxX = box.clientWidth - noBtn.offsetWidth;
+        const maxY = box.clientHeight - noBtn.offsetHeight;
+
+        noBtn.style.left = Math.random() * maxX + "px";
+        noBtn.style.top = Math.random() * maxY + "px";
+    });
+
+    yesBtn.addEventListener("click", () => {
+        noBtn.style.display = "none";
+        gifBox.style.display = "block";
+
+        partyPopper();
+        startHeartRain();
+
+        yesBtn.disabled = true;
+    });
+
+    function partyPopper() {
+        for (let i = 0; i < 80; i++) {
+            createConfetti(-50);
+            createConfetti(window.innerWidth + 50);
+        }
+    }
+
+    function createConfetti(startX) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+
+        const colors = ["#ff006e", "#ffbe0b", "#8338ec", "#3a86ff", "#06d6a0"];
+        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+        confetti.style.left = startX + "px";
+        confetti.style.setProperty("--x", (Math.random() * 600 - 300) + "px");
+        confetti.style.setProperty("--y", (Math.random() * -400 - 150) + "px");
+
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 1500);
+    }
+
+    function startHeartRain() {
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "💖";
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }, 250);
+    }
+</script>
+
+</body>
+</html>
